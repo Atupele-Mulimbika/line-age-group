@@ -1,0 +1,165 @@
+/* src/styles/globals.css - CLEAN WORKING VERSION */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 0, 0, 0;
+  }
+
+  body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(var(--background-end-rgb))
+      )
+      rgb(var(--background-start-rgb));
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900/50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full;
+  }
+}
+
+@layer components {
+  /* Premium Container */
+  .container-premium {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Section Spacing */
+  .section-spacing {
+    @apply py-20 md:py-32;
+  }
+
+  /* Typography */
+  .heading-hero {
+    @apply font-bold text-5xl md:text-7xl lg:text-8xl;
+  }
+
+  .heading-display {
+    @apply font-bold text-4xl md:text-6xl lg:text-7xl;
+  }
+
+  .heading-section {
+    @apply font-bold text-3xl md:text-5xl lg:text-6xl mb-6;
+  }
+
+  .heading-card {
+    @apply font-bold text-2xl;
+  }
+
+  .body-hero {
+    @apply text-xl md:text-2xl text-gray-300;
+  }
+
+  .body-large {
+    @apply text-lg md:text-xl text-gray-400;
+  }
+
+  .body-regular {
+    @apply text-base text-gray-400;
+  }
+
+  /* Gradient Text */
+  .gradient-text-blue {
+    @apply bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* Premium Cards */
+  .card-premium {
+    @apply bg-gray-900/50 backdrop-blur-sm border border-gray-700/50 rounded-2xl overflow-hidden transition-all duration-300 hover:border-blue-500/30;
+  }
+
+  .card-image-container {
+    @apply relative h-64 overflow-hidden;
+  }
+
+  .card-image {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+
+  .card-premium:hover .card-image {
+    @apply scale-110;
+  }
+
+  .card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent;
+  }
+
+  /* Glass Morphism */
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-8 py-4 rounded-xl font-medium transition-all duration-300 inline-flex items-center 
+           bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 
+           text-white shadow-lg hover:shadow-xl hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 rounded-xl font-medium border border-gray-700 hover:border-blue-500 
+           transition-all duration-300 inline-flex items-center 
+           text-gray-300 hover:text-white bg-gray-900/50 hover:scale-105;
+  }
+
+  /* Badge */
+  .badge-elegant {
+    @apply px-3 py-1.5 rounded-full text-xs font-medium tracking-wider bg-gray-800/80 text-gray-300;
+  }
+
+  /* Divider */
+  .divider-accent {
+    @apply w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full mx-auto;
+  }
+}
+
+@layer utilities {
+  /* Animation */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* High z-index */
+  .z-9999 {
+    z-index: 9999;
+  }
+
+  /* Background Patterns */
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Text Balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
